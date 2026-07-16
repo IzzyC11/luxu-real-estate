@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { useForm, useFieldArray } from 'react-hook-form'
+import { useForm, useFieldArray, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { propertySchema, PropertyFormValues } from '@/lib/validations/property'
 import { Button } from '@/components/ui/button'
@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 
 import { createProperty, updateProperty } from '@/app/dashboard/properties/actions'
+import { AmenitiesSelector } from './AmenitiesSelector'
 
 interface PropertyFormProps {
   mode: 'create' | 'edit'

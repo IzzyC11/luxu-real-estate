@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { signInWithGoogle, signInWithGitHub } from '@/lib/auth'
+import { signInWithGoogle, signInWithGitHub, signUpWithEmail } from '@/lib/auth'
 import { Button } from './ui/button'
 
 export const SignupForm: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
@@ -30,9 +31,46 @@ export const SignupForm: React.FC = () => {
     e.preventDefault()
     setIsLoading(true)
     setError('')
-    // Implementation for email/password registration can go here
-    setIsLoading(false)
-    setError('Email registration is currently disabled. Please use Social Signup.')
+
+    if (formData.password.length < 6) {
+      setError('La contraseña debe tener al menos 6 caracteres.')
+      setIsLoading(false)
+      return
+    }
+
+    try {
+      const data = await signUpWithEmail(formData.email, formData.password, formData.name)
+      if (data.session) {
+        router.push('/dashboard')
+      } else {
+        setSuccessMessage('Hemos enviado un enlace de verificación a tu dirección de correo electrónico. Por favor, verifica tu correo para poder iniciar sesión.')
+      }
+    } catch (err: any) {
+      let friendlyMessage = err.message || 'Failed to create account. Please try again.'
+      if (err.message === 'User already registered' || err.message.includes('already exists') || err.message.includes('already registered')) {
+        friendlyMessage = 'Este correo electrónico ya está registrado. Intenta iniciar sesión.'
+      }
+      setError(friendlyMessage)
+      setIsLoading(false)
+    }
+  }
+
+  if (successMessage) {
+    return (
+      <div className="w-full max-w-md mx-auto bg-white p-8 rounded-2xl shadow-soft border border-nordic-muted/10 text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 bg-green-50 rounded-xl mb-4 text-green-600 border border-green-100">
+          <span className="material-icons">mark_email_read</span>
+        </div>
+        <h2 className="text-3xl font-bold text-nordic-dark mb-2">Check Your Email</h2>
+        <p className="text-nordic-muted mb-8">{successMessage}</p>
+        <Button 
+          onClick={() => router.push('/auth/login')}
+          className="w-full h-12 bg-mosque hover:bg-opacity-95 text-white font-bold rounded-xl shadow-lg shadow-mosque/20 transition-all"
+        >
+          Go to Sign In
+        </Button>
+      </div>
+    )
   }
 
   return (

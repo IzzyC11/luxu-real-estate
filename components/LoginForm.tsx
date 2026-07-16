@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { signInWithGoogle, signInWithGitHub } from '@/lib/auth'
+import { signInWithGoogle, signInWithGitHub, signInWithEmail } from '@/lib/auth'
 import { Button } from './ui/button'
 
 export const LoginForm: React.FC = () => {
@@ -30,9 +30,19 @@ export const LoginForm: React.FC = () => {
     e.preventDefault()
     setIsLoading(true)
     setError('')
-    // Implementation for email/password can go here
-    setIsLoading(false)
-    setError('Email/password login is currently disabled. Please use Social Login.')
+    try {
+      await signInWithEmail(formData.email, formData.password)
+      router.push('/dashboard')
+    } catch (err: any) {
+      let friendlyMessage = err.message || 'Failed to sign in. Please check your credentials.'
+      if (err.message === 'Invalid login credentials') {
+        friendlyMessage = 'Credenciales de acceso inválidas. Por favor, verifica tu correo y contraseña, o regístrate si aún no tienes cuenta.'
+      } else if (err.message === 'Email not confirmed') {
+        friendlyMessage = 'Por favor, confirma tu correo electrónico antes de iniciar sesión.'
+      }
+      setError(friendlyMessage)
+      setIsLoading(false)
+    }
   }
 
   return (

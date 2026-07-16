@@ -47,7 +47,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
             </div>
           )}
           <div className="absolute bottom-4 left-4 bg-bg-dark/80 text-white px-3 py-1 text-lg font-bold rounded-md z-10 backdrop-blur-sm">
-            ${property.price.toLocaleString()}
+            ${property.price.toLocaleString()}{property.status === 'For Rent' ? '/mo' : ''}
           </div>
           <div className="absolute bottom-4 right-4 bg-mosque/90 text-white px-2 py-1 text-xs font-bold rounded z-10">
             {property.status === 'For Rent' ? 'FOR RENT' : 'FOR SALE'}

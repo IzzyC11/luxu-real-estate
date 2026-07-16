@@ -21,10 +21,10 @@ export const Navbar: React.FC = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          <Link href="/" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Buy</Link>
-          <Link href="/" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Rent</Link>
-          <Link href="/" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Sell</Link>
-          <Link href="/" className="text-nordic-dark font-medium hover:text-mosque transition-colors">About</Link>
+          <Link href="/search?status=For Sale" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Buy</Link>
+          <Link href="/search?status=For Rent" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Rent</Link>
+          <Link href="/dashboard/properties" className="text-nordic-dark font-medium hover:text-mosque transition-colors">Sell</Link>
+          <Link href="/about" className="text-nordic-dark font-medium hover:text-mosque transition-colors">About</Link>
         </div>
 
         <div className="flex items-center gap-4">
